@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 Choropleth Maps</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .maps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }
+        .map-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            overflow: hidden;
+            border: 2px solid #e9ecef;
+        }
+        .map-card:hover { transform: translateY(-10px); }
+        .map-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            font-size: 3em;
+        }
+        .map-content { padding: 25px; }
+        .map-title { font-size: 1.3em; color: #2c3e50; margin-bottom: 10px; }
+        .map-description { color: #6c757d; line-height: 1.6; margin-bottom: 20px; }
+        .view-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗺️ COVID-19 Interactive Maps</h1>
+            <p>Netherlands vs Sweden - Regulation Analysis</p>
+        </header>
+        <div class="maps-grid">
+            <div class="map-card">
+                <div class="map-icon">🌍</div>
+                <div class="map-content">
+                    <h3 class="map-title">Complete Overview</h3>
+                    <p class="map-description">Comprehensive view with all metrics</p>
+                    <a href="choropleth_map_complete.html" class="view-button">View Map →</a>
+                </div>
+            </div>
+            <div class="map-card">
+                <div class="map-icon">📊</div>
+                <div class="map-content">
+                    <h3 class="map-title">Total Regulation Days</h3>
+                    <p class="map-description">Cumulative regulation duration by country</p>
+                    <a href="choropleth_map_total_days.html" class="view-button">View Map →</a>
+                </div>
+            </div>
+            <div class="map-card">
+                <div class="map-icon">🎯</div>
+                <div class="map-content">
+                    <h3 class="map-title">Regulation Variety</h3>
+                    <p class="map-description">Number of different regulation types</p>
+                    <a href="choropleth_map_regulation_variety.html" class="view-button">View Map →</a>
+                </div>
+            </div>
+            <div class="map-card">
+                <div class="map-icon">⏱️</div>
+                <div class="map-content">
+                    <h3 class="map-title">Average Duration</h3>
+                    <p class="map-description">Average length of regulations</p>
+                    <a href="choropleth_map_avg_duration.html" class="view-button">View Map →</a>
+                </div>
+            </div>
+            <div class="map-card">
+                <div class="map-icon">⚖️</div>
+                <div class="map-content">
+                    <h3 class="map-title">Comparison to Average</h3>
+                    <p class="map-description">Difference from European average</p>
+                    <a href="choropleth_map_comparison.html" class="view-button">View Map →</a>
+                </div>
+            </div>
+            <div class="map-card">
+                <div class="map-icon">🏠</div>
+                <div class="map-content">
+                    <h3 class="map-title">Stay-at-Home Orders</h3>
+                    <p class="map-description">Duration of lockdown measures</p>
+                    <a href="choropleth_map_stayhome.html" class="view-button">View Map →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
