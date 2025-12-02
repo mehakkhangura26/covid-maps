@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COVID-19 Choropleth Maps</title>
+    <title>COVID-19 Choropleth Maps - Netherlands vs Sweden</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -27,6 +27,7 @@
             text-align: center;
         }
         h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .subtitle { font-size: 1.2em; opacity: 0.9; margin-top: 10px; }
         .maps-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -41,7 +42,7 @@
             overflow: hidden;
             border: 2px solid #e9ecef;
         }
-        .map-card:hover { transform: translateY(-10px); }
+        .map-card:hover { transform: translateY(-10px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
         .map-icon {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -50,7 +51,7 @@
             font-size: 3em;
         }
         .map-content { padding: 25px; }
-        .map-title { font-size: 1.3em; color: #2c3e50; margin-bottom: 10px; }
+        .map-title { font-size: 1.3em; color: #2c3e50; margin-bottom: 10px; font-weight: 600; }
         .map-description { color: #6c757d; line-height: 1.6; margin-bottom: 20px; }
         .view-button {
             display: inline-block;
@@ -60,21 +61,32 @@
             border-radius: 25px;
             text-decoration: none;
             font-weight: 600;
+            transition: transform 0.2s;
         }
+        .view-button:hover { transform: scale(1.05); }
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        footer a { color: #667eea; text-decoration: none; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🗺️ COVID-19 Interactive Maps</h1>
-            <p>Netherlands vs Sweden - Regulation Analysis</p>
+            <h1>🗺️ COVID-19 Interactive Choropleth Maps</h1>
+            <p class="subtitle">Comparative Analysis of Pandemic Regulations</p>
+            <p class="subtitle">Netherlands vs Sweden Focus</p>
         </header>
         <div class="maps-grid">
             <div class="map-card">
                 <div class="map-icon">🌍</div>
                 <div class="map-content">
                     <h3 class="map-title">Complete Overview</h3>
-                    <p class="map-description">Comprehensive view with all metrics</p>
+                    <p class="map-description">Comprehensive view with total days, regulation variety, and average duration for all countries. Perfect starting point!</p>
                     <a href="choropleth_map_complete.html" class="view-button">View Map →</a>
                 </div>
             </div>
@@ -82,7 +94,7 @@
                 <div class="map-icon">📊</div>
                 <div class="map-content">
                     <h3 class="map-title">Total Regulation Days</h3>
-                    <p class="map-description">Cumulative regulation duration by country</p>
+                    <p class="map-description">Cumulative duration of COVID-19 regulations by country. Darker colors indicate longer regulation periods.</p>
                     <a href="choropleth_map_total_days.html" class="view-button">View Map →</a>
                 </div>
             </div>
@@ -90,7 +102,7 @@
                 <div class="map-icon">🎯</div>
                 <div class="map-content">
                     <h3 class="map-title">Regulation Variety</h3>
-                    <p class="map-description">Number of different regulation types</p>
+                    <p class="map-description">Number of different regulation types implemented. Shows policy diversity across Europe.</p>
                     <a href="choropleth_map_regulation_variety.html" class="view-button">View Map →</a>
                 </div>
             </div>
@@ -98,7 +110,7 @@
                 <div class="map-icon">⏱️</div>
                 <div class="map-content">
                     <h3 class="map-title">Average Duration</h3>
-                    <p class="map-description">Average length of regulations</p>
+                    <p class="map-description">Average length of regulation periods. Reveals which countries preferred longer vs shorter measures.</p>
                     <a href="choropleth_map_avg_duration.html" class="view-button">View Map →</a>
                 </div>
             </div>
@@ -106,7 +118,7 @@
                 <div class="map-icon">⚖️</div>
                 <div class="map-content">
                     <h3 class="map-title">Comparison to Average</h3>
-                    <p class="map-description">Difference from European average</p>
+                    <p class="map-description">Difference from European average. Red = above average regulation, Blue = below average.</p>
                     <a href="choropleth_map_comparison.html" class="view-button">View Map →</a>
                 </div>
             </div>
@@ -114,11 +126,15 @@
                 <div class="map-icon">🏠</div>
                 <div class="map-content">
                     <h3 class="map-title">Stay-at-Home Orders</h3>
-                    <p class="map-description">Duration of lockdown measures</p>
+                    <p class="map-description">Duration of lockdown measures. One of the most restrictive regulations during the pandemic.</p>
                     <a href="choropleth_map_stayhome.html" class="view-button">View Map →</a>
                 </div>
             </div>
         </div>
+        <footer>
+            <p><strong>Created by:</strong> <a href="https://github.com/mehakkhangura26" target="_blank">@mehakkhangura26</a></p>
+            <p style="margin-top: 5px;">Data Visualization | Python | Plotly | COVID-19 Research</p>
+        </footer>
     </div>
 </body>
 </html>
